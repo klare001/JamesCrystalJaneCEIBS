@@ -1,0 +1,25 @@
+@model InventoryMvcApp.Models.Equipment
+@{
+    ViewData["Title"] = "Delete Equipment";
+}
+
+<h2>Delete Equipment</h2>
+<hr />
+<div class="alert alert-warning col-lg-6">
+    Are you sure you want to delete <strong>@Model.AssetTag - @Model.ItemName</strong>?
+</div>
+<div class="card shadow-sm p-4 col-lg-6">
+    <dl class="row mb-0">
+        <dt class="col-sm-4">Asset Tag</dt>
+        <dd class="col-sm-8">@Model.AssetTag</dd>
+        <dt class="col-sm-4">Item Name</dt>
+        <dd class="col-sm-8">@Model.ItemName</dd>
+        <dt class="col-sm-4">Category</dt>
+        <dd class="col-sm-8">@Model.Category?.Name</dd>
+    </dl>
+    <form asp-action="Delete" class="mt-4">
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
